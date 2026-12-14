@@ -117,7 +117,7 @@ graph TB
 
 # 🔄 Autonomous Decision Flow Engine
 
-The evaluation engine inside [`ebs_stale_snapshosts.py`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/ebs_stale_snapshosts.py) operates on a fail-safe, multi-tier inspection pipeline designed to prevent accidental data loss.
+The evaluation engine inside [`ebs_stale_snapshosts.py`](ebs_stale_snapshosts.py) operates on a fail-safe, multi-tier inspection pipeline designed to prevent accidental data loss.
 
 <p align="center">
   <img src="assets/decision-flow.svg" alt="Decision Flow Chart" width="100%" />
@@ -174,7 +174,7 @@ flowchart TD
 
 | Scenario | Snapshot Volume ID | Source Volume State | EC2 Instance State | Engine Decision | Justification |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| **A** | `None` / Empty | Non-existent | N/A | 🔴 **DELETED** | Snapshot has no origin volume; pure orphaned orphan. |
+| **A** | `None` / Empty | Non-existent | N/A | 🔴 **DELETED** | Snapshot has no origin volume; pure orphaned snapshot. |
 | **B** | `vol-0123456789` | `InvalidVolume.NotFound` | Terminated | 🔴 **DELETED** | Volume was permanently terminated; snapshot is zombie data. |
 | **C** | `vol-0987654321` | Available (Detached) | None | 🔴 **DELETED** | Volume is detached from all instances; snapshot is obsolete. |
 | **D** | `vol-0a1b2c3d4e` | In-Use (Attached) | `running` | 🟢 **PRESERVED** | Live production volume active on running workload. |
@@ -372,17 +372,17 @@ aws-cost-optimization-automation/
 
 | Component / Artifact | Architecture Layer | Operational Responsibility | Tech Stack / Protocol |
 | :--- | :--- | :--- | :--- |
-| [`ebs_stale_snapshosts.py`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/ebs_stale_snapshosts.py) | **Compute & Logic** | Serverless FinOps handler performing 3-stage snapshot validation and remediation | Python 3.12, AWS SDK (Boto3) |
-| [`terraform/main.tf`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/terraform/main.tf) | **Infrastructure as Code** | Automated provisioning of IAM roles, Lambda zip artifact, and EventBridge rule | HashiCorp Terraform (AWS Provider >= 5.0) |
-| [`iam/policy.json`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/iam/policy.json) | **Security & Access** | Granular least-privilege policy allowing volume/snapshot checks and targeted purge | AWS IAM Policy Standard |
-| [`eventbridge/schedule.json`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/eventbridge/schedule.json) | **Event Orchestration** | Declares standard cron trigger cadence (`cron(0 1 * * ? *)` daily at 01:00 UTC) | Amazon EventBridge / CloudWatch Events |
-| [`index.html`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/index.html) | **Presentation (UI)** | Interactive FinOps dashboard with real-time audit tables, KPIs, and controls | Semantic HTML5, WAI-ARIA, Google Fonts |
-| [`style.css`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/style.css) | **Visual Design System** | Glassmorphism UI tokens, AWS cloud colors, animations, and responsive layout | Vanilla CSS3, Flexbox/CSS Grid, Backdrop Blur |
-| [`app.js`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/app.js) | **Client Runtime Logic** | Simulates Boto3 decision engine, streaming CloudWatch logs, and ROI calculator | Pure ES6+ JavaScript, Web Storage & Blob APIs |
-| [`server.js`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/server.js) | **Local HTTP Server** | Ultra-fast native HTTP server with automatic Google Chrome launch capability | Node.js Native (`http`, `fs`, `child_process`) |
-| [`start_chrome.bat`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/start_chrome.bat) | **Windows Automation** | 1-Click batch script to execute and render the dashboard directly in Chrome | Windows Batch Script |
-| [`package.json`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/package.json) | **Project Configuration** | Defines Node scripts (`npm start`, `npm run chrome`) and metadata | NPM / JSON Schema |
-| [`assets/`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/assets) | **Graphics & Diagrams** | High-impact SVG visual banner, architecture topography, and decision flow | Scalable Vector Graphics (SVG) |
+| [`ebs_stale_snapshosts.py`](ebs_stale_snapshosts.py) | **Compute & Logic** | Serverless FinOps handler performing 3-stage snapshot validation and remediation | Python 3.12, AWS SDK (Boto3) |
+| [`terraform/main.tf`](terraform/main.tf) | **Infrastructure as Code** | Automated provisioning of IAM roles, Lambda zip artifact, and EventBridge rule | HashiCorp Terraform (AWS Provider >= 5.0) |
+| [`iam/policy.json`](iam/policy.json) | **Security & Access** | Granular least-privilege policy allowing volume/snapshot checks and targeted purge | AWS IAM Policy Standard |
+| [`eventbridge/schedule.json`](eventbridge/schedule.json) | **Event Orchestration** | Declares standard cron trigger cadence (`cron(0 1 * * ? *)` daily at 01:00 UTC) | Amazon EventBridge / CloudWatch Events |
+| [`index.html`](index.html) | **Presentation (UI)** | Interactive FinOps dashboard with real-time audit tables, KPIs, and controls | Semantic HTML5, WAI-ARIA, Google Fonts |
+| [`style.css`](style.css) | **Visual Design System** | Glassmorphism UI tokens, AWS cloud colors, animations, and responsive layout | Vanilla CSS3, Flexbox/CSS Grid, Backdrop Blur |
+| [`app.js`](app.js) | **Client Runtime Logic** | Simulates Boto3 decision engine, streaming CloudWatch logs, and ROI calculator | Pure ES6+ JavaScript, Web Storage & Blob APIs |
+| [`server.js`](server.js) | **Local HTTP Server** | Ultra-fast native HTTP server with automatic Google Chrome launch capability | Node.js Native (`http`, `fs`, `child_process`) |
+| [`start_chrome.bat`](start_chrome.bat) | **Windows Automation** | 1-Click batch script to execute and render the dashboard directly in Chrome | Windows Batch Script |
+| [`package.json`](package.json) | **Project Configuration** | Defines Node scripts (`npm start`, `npm run chrome`) and metadata | NPM / JSON Schema |
+| [`assets/`](assets) | **Graphics & Diagrams** | High-impact SVG visual banner, architecture topography, and decision flow | Scalable Vector Graphics (SVG) |
 
 ---
 
@@ -479,7 +479,7 @@ aws lambda add-permission \
 1. **Step 1: IAM Role Creation**
    - Navigate to **IAM** > **Roles** > **Create Role**.
    - Select **AWS Service** > **Lambda**.
-   - Paste the policy contents from [`iam/policy.json`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/iam/policy.json).
+   - Paste the policy contents from [`iam/policy.json`](iam/policy.json).
    - Name role: `ebs-cost-optimizer-role`.
 
 2. **Step 2: Lambda Function Setup**
@@ -487,7 +487,7 @@ aws lambda add-permission \
    - Author from scratch: Function name `ebs-stale-snapshot-optimizer`.
    - Runtime: **Python 3.12**.
    - Permissions: Select the role created in Step 1.
-   - In code editor, paste the contents of [`ebs_stale_snapshosts.py`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/ebs_stale_snapshosts.py).
+   - In code editor, paste the contents of [`ebs_stale_snapshosts.py`](ebs_stale_snapshosts.py).
    - Click **Deploy**.
 
 3. **Step 3: EventBridge Trigger Configuration**
@@ -563,9 +563,9 @@ The Lambda function and execution engine can be customized using environment var
 
 | Symptom / Error Pattern | Root Cause | Impact | Verified Remediation Procedure |
 | :--- | :--- | :--- | :--- |
-| `ClientError: InvalidVolume.NotFound` | Snapshot's original parent EBS volume was permanently deleted. | Handled gracefully by script; candidate identified for deletion. | **Expected behavior.** The automation catches this specific error code (`66-73` in [`ebs_stale_snapshosts.py`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/ebs_stale_snapshosts.py#L66-L73)) and safely purges the orphan. |
-| `ClientError: UnauthorizedOperation` (403) | Execution IAM role lacks required `ec2:DeleteSnapshot` or descriptor permissions. | Lambda audit fails to delete snapshots. | Ensure [`iam/policy.json`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/iam/policy.json) is properly attached to the Lambda execution role. |
-| `Task timed out after 60.00 seconds` | AWS account has thousands of snapshots requiring paginated API calls. | Execution aborts before completion. | Increase Lambda timeout to 120s or 300s in [`terraform/main.tf`](file:///c:/Users/hp/Desktop/Mentore%20Solution/Projects/AWS%20Clude/aws-cost-optimization-automation/terraform/main.tf) and allocate 256MB RAM. |
+| `ClientError: InvalidVolume.NotFound` | Snapshot's original parent EBS volume was permanently deleted. | Handled gracefully by script; candidate identified for deletion. | **Expected behavior.** The automation catches this specific error code (`66-73` in [`ebs_stale_snapshosts.py`](ebs_stale_snapshosts.py#L66-L73)) and safely purges the orphan. |
+| `ClientError: UnauthorizedOperation` (403) | Execution IAM role lacks required `ec2:DeleteSnapshot` or descriptor permissions. | Lambda audit fails to delete snapshots. | Ensure [`iam/policy.json`](iam/policy.json) is properly attached to the Lambda execution role. |
+| `Task timed out after 60.00 seconds` | AWS account has thousands of snapshots requiring paginated API calls. | Execution aborts before completion. | Increase Lambda timeout to 120s or 300s in [`terraform/main.tf`](terraform/main.tf) and allocate 256MB RAM. |
 | `EventBridge Rule Not Triggering` | Scheduled rule is disabled or lacks Lambda resource invocation policy. | Automated daily run does not execute. | Verify EventBridge rule state is `ENABLED` and run `aws lambda add-permission` for `events.amazonaws.com`. |
 | `Port 3000 EADDRINUSE` (Local Console) | Another local service is bound to port 3000. | Node server fails to bind. | Run `Get-NetTCPConnection -LocalPort 3000` or specify a custom port: `PORT=3001 node server.js`. |
 
