@@ -636,6 +636,12 @@ Expand this serverless FinOps engine into a comprehensive multi-service cost gua
 
 ---
 
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
 ## 🤝 Contributions & Support
 
 Contributions, issues, and feature requests are welcome!
